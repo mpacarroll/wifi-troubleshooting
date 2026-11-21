@@ -4,7 +4,7 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 
 ## Symptoms
 
-- Intermittent: works for long stretches, then drops. When, how long, and whether every device drops together: not yet recorded.
+- Intermittent, with no pattern noticed so far. Every device loses the connection at once, which rules out a single device and points to the router or the provider line.
 
 ## Results
 
