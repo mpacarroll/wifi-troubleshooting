@@ -5,6 +5,7 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 ## Symptoms
 
 - Intermittent, with no pattern noticed so far. Every device loses the connection at once, which rules out a single device and points to the router or the provider line.
+- During a drop the WiFi signal stays up while nothing loads. The router's WiFi is working, so the fault is on the internet side: the provider line, the modem, or the router's internet (WAN) port.
 
 ## Results
 
