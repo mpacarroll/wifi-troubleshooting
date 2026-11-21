@@ -10,7 +10,7 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 
 | Date | Test | Result |
 |---|---|---|
-| | | |
+| 2026-11-21 | Speed test (`networkQuality`), connection working | 494 Mbps down, 17 Mbps up, idle latency 26 ms. Download responsiveness High, upload responsiveness Medium (124 ms). |
 
 ## Tried
 
