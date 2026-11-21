@@ -13,7 +13,9 @@ DIR="$(cd "$(dirname "$0")/.." && pwd)/logs"; mkdir -p "$DIR"
 OUT="$DIR/drops-$(date +%Y%m%d-%H%M).csv"
 [ -z "$ROUTER" ] && { echo "Could not find the router address. Are you connected?"; exit 1; }
 echo "time,router_ms,internet_ms" > "$OUT"
-probe() { ping -c 1 -W 1 "$1" 2>/dev/null | sed -n 's/.*time=\([0-9.]*\).*/\1/p'; }
+# macOS ping -W is in milliseconds, so use -t (seconds) there; Linux -W is seconds.
+if [ "$(uname)" = "Darwin" ]; then PING_TIMEOUT=(-t 2); else PING_TIMEOUT=(-W 2); fi
+probe() { ping -c 1 "${PING_TIMEOUT[@]}" "$1" 2>/dev/null | sed -n 's/.*time=\([0-9.]*\).*/\1/p'; }
 echo "Logging to $OUT (router and 1.1.1.1, every ${INTERVAL}s). Ctrl-C to stop."
 START=$(date +%s); DROPS=0
 trap 'echo; echo "Done. $DROPS failed samples. File: $OUT"; exit 0' INT
