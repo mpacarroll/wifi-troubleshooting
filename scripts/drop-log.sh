@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Pings the router and the internet every 2 seconds and logs each result.
-# Usage: drop-log.sh [seconds]   (default: run until Ctrl-C)
+# Pings the router and the internet on a fixed interval and logs each result.
+# Usage: drop-log.sh [duration_seconds] [interval_seconds]
+#   duration: how long to run (default 0 = until Ctrl-C)
+#   interval: seconds between checks (default 2)
 set -u
 DURATION="${1:-0}"
+INTERVAL="${2:-2}"
 ROUTER="${ROUTER_IP:-}"; [ -z "$ROUTER" ] && ROUTER="$(route -n get default 2>/dev/null | awk '/gateway/{print $2}')"
 ROUTER="${ROUTER:-$(ip route 2>/dev/null | awk '/default/{print $3; exit}')}"
 INTERNET="1.1.1.1"
@@ -11,7 +14,7 @@ OUT="$DIR/drops-$(date +%Y%m%d-%H%M).csv"
 [ -z "$ROUTER" ] && { echo "Could not find the router address. Are you connected?"; exit 1; }
 echo "time,router_ms,internet_ms" > "$OUT"
 probe() { ping -c 1 -W 1 "$1" 2>/dev/null | sed -n 's/.*time=\([0-9.]*\).*/\1/p'; }
-echo "Logging to $OUT (router and 1.1.1.1). Ctrl-C to stop."
+echo "Logging to $OUT (router and 1.1.1.1, every ${INTERVAL}s). Ctrl-C to stop."
 START=$(date +%s); DROPS=0
 trap 'echo; echo "Done. $DROPS failed samples. File: $OUT"; exit 0' INT
 while :; do
@@ -19,5 +22,5 @@ while :; do
   echo "$(date +%F\ %T),${r:-FAIL},${i:-FAIL}" >> "$OUT"
   if [ -z "$r" ] || [ -z "$i" ]; then DROPS=$((DROPS+1)); echo "$(date +%T) router=${r:-FAIL} internet=${i:-FAIL}"; fi
   [ "$DURATION" -gt 0 ] && [ $(( $(date +%s) - START )) -ge "$DURATION" ] && kill -INT $$
-  sleep 2
+  sleep "$INTERVAL"
 done

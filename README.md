@@ -15,7 +15,8 @@ Is the internet line dropping, or only the WiFi?
 
 ```
 bash scripts/drop-log.sh            # runs until Ctrl-C, writes logs/drops-<date>.csv
-bash scripts/drop-log.sh 3600       # runs for one hour
+bash scripts/drop-log.sh 3600       # runs for one hour, checking every 2 seconds
+bash scripts/drop-log.sh 3600 10    # one hour, checking every 10 seconds
 bash scripts/speed.sh               # one speed test, appended to logs/speed.csv
 ```
 
