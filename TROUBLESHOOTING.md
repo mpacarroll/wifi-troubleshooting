@@ -1,0 +1,33 @@
+# Troubleshooting record
+
+Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought separately (unverified).
+
+## Symptoms
+
+- _When it drops, how long it lasts, whether wired drops too._
+
+## Results
+
+| Date | Test | Result |
+|---|---|---|
+| | | |
+
+## Tried
+
+| Date | Change | Effect |
+|---|---|---|
+| | | |
+
+## Fix
+
+_Not found yet._
+
+## Archer A6 checklist
+
+Settings live in the TP-Link Tether app or the router's web page (the address is printed on the router's label).
+
+1. Firmware: Advanced > System Tools > Firmware Update. Install the latest version.
+2. Smart Connect: if it's on, turn it off and give the 2.4 GHz and 5 GHz bands separate names, to see which band drops.
+3. Channels: set 2.4 GHz to 1, 6 or 11 at 20 MHz width. Set 5 GHz to a fixed channel instead of Auto.
+4. System Log: Advanced > System Tools > System Log. Look for WAN disconnect or reboot lines at the drop times.
+5. Restart order: modem first, wait two minutes, then the router.

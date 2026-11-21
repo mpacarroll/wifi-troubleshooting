@@ -1,0 +1,36 @@
+# wifi-troubleshooting
+
+A small, repeatable kit for finding out why a home WiFi connection drops, and a log of what was tried.
+
+## The one question that matters first
+
+Is the internet line dropping, or only the WiFi?
+
+- **The router stays reachable while the internet fails:** the incoming line is the problem. Call the provider.
+- **The router itself stops answering:** the problem is the WiFi or the router.
+
+`scripts/drop-log.sh` answers this by pinging the router and the internet side by side and recording every drop with a timestamp.
+
+## Use (macOS)
+
+```
+bash scripts/drop-log.sh            # runs until Ctrl-C, writes logs/drops-<date>.csv
+bash scripts/drop-log.sh 3600       # runs for one hour
+bash scripts/speed.sh               # one speed test, appended to logs/speed.csv
+```
+
+Run it from the location where the connection drops, for at least an hour that includes a drop.
+
+## Reading the result
+
+| Router ping | Internet ping | Meaning |
+|---|---|---|
+| ok | fail | Provider line or modem. Restart the modem first, then call the provider with the timestamps. |
+| fail | fail | WiFi or router. Move closer, try the other band, update firmware, check channel congestion. |
+| ok | ok, but slow | Congestion or interference. Compare speed tests near and far from the router. |
+
+## Privacy
+
+Logs record only timestamps, pass or fail, and latency. They contain no addresses, network names, passwords, serial numbers or MAC addresses, and `logs/` is ignored by git. Keep it that way before making anything public.
+
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for the running record.
