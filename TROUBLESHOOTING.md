@@ -4,13 +4,14 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 
 ## Symptoms
 
-- _When it drops, how long it lasts, whether wired drops too._
+- Intermittent: works for long stretches, then drops. When, how long, and whether every device drops together: not yet recorded.
 
 ## Results
 
 | Date | Test | Result |
 |---|---|---|
 | 2026-11-21 | Speed test (`networkQuality`), connection working | 494 Mbps down, 17 Mbps up, idle latency 26 ms. Download responsiveness High, upload responsiveness Medium (124 ms). |
+| 2026-11-21 | Drop logger, 10 minutes at 2-second checks, during a large upload | 0 failed checks. The upload did not cause drops in this window. |
 
 ## Tried
 
