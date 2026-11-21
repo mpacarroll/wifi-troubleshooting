@@ -1,6 +1,6 @@
 # Troubleshooting record
 
-Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought separately (unverified).
+Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought separately (unverified). It sits behind a separate modem supplied by the provider.
 
 ## Symptoms
 
@@ -33,3 +33,11 @@ Settings live in the TP-Link Tether app or the router's web page (the address is
 3. Channels: set 2.4 GHz to 1, 6 or 11 at 20 MHz width. Set 5 GHz to a fixed channel instead of Auto.
 4. System Log: Advanced > System Tools > System Log. Look for WAN disconnect or reboot lines at the drop times.
 5. Restart order: modem first, wait two minutes, then the router.
+
+## Modem checklist (cable modems)
+
+Most cable modems have a status page at `http://192.168.100.1`, reachable from any device on the home network, usually without a password.
+
+1. **Event log:** "T3 timeout", "T4 timeout" or "SYNC timing synchronization failure" entries at the drop times mean the provider's line is failing.
+2. **Signal levels:** downstream power far outside roughly -7 to +7 dBmV, or a low downstream SNR (under about 33 dB), points to the line or the cabling (unverified as exact thresholds; providers publish their own).
+3. Take screenshots of both pages for the service call.
