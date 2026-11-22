@@ -13,6 +13,7 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 |---|---|---|
 | 2026-11-21 | Speed test (`networkQuality`), connection working | 494 Mbps down, 17 Mbps up, idle latency 26 ms. Download responsiveness High, upload responsiveness Medium (124 ms). |
 | 2026-11-21 | Drop logger, 10 minutes at 2-second checks, during a large upload | 0 failed checks. The upload did not cause drops in this window. |
+| 2026-11-21 | Drop logger, about 1 hour from 18:28 | 6 isolated internet failures (18:51, 18:51, 19:05, 19:10, 19:23, 19:24), each a single 2-second check, router answering every time. Router reply time rose from about 2.6 ms to 7.9 ms over the hour. |
 
 ## Tried
 

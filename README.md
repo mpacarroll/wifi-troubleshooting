@@ -9,7 +9,7 @@ Is the internet line dropping, or only the WiFi?
 - **The router stays reachable while the internet fails:** the incoming line is the problem. Call the provider.
 - **The router itself stops answering:** the problem is the WiFi or the router.
 
-`scripts/drop-log.sh` answers this by pinging the router and the internet side by side and recording every drop with a timestamp.
+`scripts/drop-log.sh` answers this by pinging the router and two unrelated internet hosts (1.1.1.1 and 8.8.8.8) side by side and recording every drop with a timestamp.
 
 ## Use (macOS)
 
@@ -26,7 +26,8 @@ Run it from the location where the connection drops, for at least an hour that i
 
 | Router ping | Internet ping | Meaning |
 |---|---|---|
-| ok | fail | Provider line or modem. Restart the modem first, then call the provider with the timestamps. |
+| ok | both fail at once | Provider line or modem. Restart the modem first, then call the provider with the timestamps. |
+| ok | only one fails | One lost packet to that host. Not a drop on its own.
 | fail | fail | WiFi or router. Move closer, try the other band, update firmware, check channel congestion. |
 | ok | ok, but slow | Congestion or interference. Compare speed tests near and far from the router. |
 
