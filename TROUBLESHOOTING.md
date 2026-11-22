@@ -7,6 +7,8 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 - Intermittent, with no pattern noticed so far. Every device loses the connection at once, which rules out a single device and points to the router or the provider line.
 - During a drop the WiFi signal stays up while nothing loads. The router's WiFi is working, so the fault is on the internet side: the provider line, the modem, or the router's internet (WAN) port.
 
+- **Second, separate symptom (2026-11-21, seen before):** the 5 GHz network stops working while 2.4 GHz keeps working. Fixed-position devices such as the TV were affected, so distance is ruled out. This one is the router, not the provider line.
+
 ## Results
 
 | Date | Test | Result |
@@ -31,7 +33,7 @@ Settings live in the TP-Link Tether app or the router's web page (the address is
 
 1. Firmware: Advanced > System Tools > Firmware Update. Install the latest version.
 2. Smart Connect: if it's on, turn it off and give the 2.4 GHz and 5 GHz bands separate names, to see which band drops.
-3. Channels: set 2.4 GHz to 1, 6 or 11 at 20 MHz width. Set 5 GHz to a fixed channel instead of Auto.
+3. Channels: set 2.4 GHz to 1, 6 or 11 at 20 MHz width. Set 5 GHz to a fixed channel instead of Auto, and pick **36, 40, 44, 48 or 149 to 161**. Channels 52 to 144 are DFS channels in the US: the router must go silent on them when it detects radar (including weather radar), which takes the 5 GHz network down while 2.4 GHz keeps working.
 4. System Log: Advanced > System Tools > System Log. Look for WAN disconnect or reboot lines at the drop times.
 5. Restart order: modem first, wait two minutes, then the router.
 
