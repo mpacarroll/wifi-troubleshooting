@@ -1,6 +1,6 @@
 # Troubleshooting record
 
-Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought separately (unverified). It sits behind a separate modem supplied by the provider.
+Equipment: an ASUS router (model not yet recorded), behind a separate modem supplied by the provider. An earlier version of this file named a TP-Link Archer A6 in error.
 
 ## Symptoms
 
@@ -27,15 +27,16 @@ Equipment: TP-Link Archer A6 (AC1200, dual band). Provider-supplied: no, bought 
 
 _Not found yet. Leading suspect: the provider line or modem. Next: modem event log, then a service call with the timestamps._
 
-## Archer A6 checklist
+## ASUS router checklist
 
-Settings live in the TP-Link Tether app or the router's web page (the address is printed on the router's label).
+Settings are at `http://router.asus.com`, or the router's address (find it on a Mac with `route -n get default | grep gateway`), or in the ASUS Router app. Menu names vary by model and firmware (unverified for this model).
 
-1. Firmware: Advanced > System Tools > Firmware Update. Install the latest version.
-2. Smart Connect: if it's on, turn it off and give the 2.4 GHz and 5 GHz bands separate names, to see which band drops.
-3. Channels: set 2.4 GHz to 1, 6 or 11 at 20 MHz width. Set 5 GHz to a fixed channel instead of Auto, and pick **36, 40, 44, 48 or 149 to 161**. Channels 52 to 144 are DFS channels in the US: the router must go silent on them when it detects radar (including weather radar), which takes the 5 GHz network down while 2.4 GHz keeps working.
-4. System Log: Advanced > System Tools > System Log. Look for WAN disconnect or reboot lines at the drop times.
-5. Restart order: modem first, wait two minutes, then the router.
+1. Firmware: Administration > Firmware Upgrade. Install the latest version.
+2. Smart Connect: if it's on (one network name for both bands), turn it off and give 2.4 GHz and 5 GHz separate names, to see which band drops.
+3. 5 GHz channel: Wireless > General. Set a fixed channel of **36, 40, 44, 48 or 149 to 161**, and turn off any "include DFS channels" option. Channels 52 to 144 are DFS channels in the US: the router must go silent on them when it detects radar (including weather radar), which takes the 5 GHz network down while 2.4 GHz keeps working.
+4. 2.4 GHz channel: 1, 6 or 11 at 20 MHz width.
+5. System Log: System Log > General Log. Look for WAN disconnect lines (provider side) or radio and restart lines (router side) at the drop times.
+6. Restart order: modem first, wait two minutes, then the router.
 
 ## Modem checklist (cable modems)
 
