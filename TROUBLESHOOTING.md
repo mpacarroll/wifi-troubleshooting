@@ -16,6 +16,7 @@ Equipment: ASUS RT-ACRH17 (AC1700, dual band), behind a separate modem supplied 
 | 2026-11-21 | Speed test (`networkQuality`), connection working | 494 Mbps down, 17 Mbps up, idle latency 26 ms. Download responsiveness High, upload responsiveness Medium (124 ms). |
 | 2026-11-21 | Drop logger, 10 minutes at 2-second checks, during a large upload | 0 failed checks. The upload did not cause drops in this window. |
 | 2026-11-21 | Drop logger, about 1 hour from 18:28 | 6 isolated internet failures (18:51, 18:51, 19:05, 19:10, 19:23, 19:24), each a single 2-second check, router answering every time. Router reply time rose from about 2.6 ms to 7.9 ms over the hour. A cut-out noticed by hand matches the 19:23 to 19:25 failures, so these are real outages of a few seconds, not lost pings. |
+| 2026-11-22 | 5 GHz channel check | Channel 44, which is not a DFS channel. Radar avoidance is unlikely to explain the 5 GHz drops unless the router was on Auto and hopped to a DFS channel at the time. |
 
 ## Tried
 
