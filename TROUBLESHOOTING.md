@@ -1,6 +1,6 @@
 # Troubleshooting record
 
-Equipment: an ASUS router (model not yet recorded), behind a separate modem supplied by the provider. An earlier version of this file named a TP-Link Archer A6 in error.
+Equipment: ASUS RT-ACRH17 (AC1700, dual band), behind a separate modem supplied by the provider. ASUS lists this model as end-of-life ([EOL list](https://www.asus.com/event/network/EOL-product)), so new firmware is unlikely. An earlier version of this file named a TP-Link Archer A6 in error.
 
 ## Symptoms
 
@@ -29,9 +29,9 @@ _Not found yet. Leading suspect: the provider line or modem. Next: modem event l
 
 ## ASUS router checklist
 
-Settings are at `http://router.asus.com`, or the router's address (find it on a Mac with `route -n get default | grep gateway`), or in the ASUS Router app. Menu names vary by model and firmware (unverified for this model).
+Settings are at `http://router.asus.com`, or the router's address (find it on a Mac with `route -n get default | grep gateway`), or in the ASUS Router app. Menu names vary by firmware (unverified for the RT-ACRH17).
 
-1. Firmware: Administration > Firmware Upgrade. Install the latest version.
+1. Firmware: Administration > Firmware Upgrade. Install the latest version. The RT-ACRH17 is end-of-life, so this is likely already the last release.
 2. Smart Connect: if it's on (one network name for both bands), turn it off and give 2.4 GHz and 5 GHz separate names, to see which band drops.
 3. 5 GHz channel: Wireless > General. Set a fixed channel of **36, 40, 44, 48 or 149 to 161**, and turn off any "include DFS channels" option. Channels 52 to 144 are DFS channels in the US: the router must go silent on them when it detects radar (including weather radar), which takes the 5 GHz network down while 2.4 GHz keeps working.
 4. 2.4 GHz channel: 1, 6 or 11 at 20 MHz width.
