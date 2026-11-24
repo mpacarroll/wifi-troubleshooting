@@ -27,7 +27,7 @@ Equipment: ASUS RT-ACRH17 (AC1700, dual band), behind a separate modem supplied 
 
 ## Fix
 
-_Not found yet. Leading suspect, revised 2026-11-22: the router's WiFi (most likely the 5 GHz radio), not the provider. The earlier single-check blips looked like the line; the overnight run shows the router itself going unreachable. Next: confirm which band the Mac was on, then test on a wired connection or on 2.4 GHz._
+_Not found yet. Leading suspect, revised 2026-11-22: the router's 5 GHz radio, not the provider (the Mac was on 5 GHz during the overnight run). The earlier single-check blips looked like the line; the overnight run shows the router itself going unreachable. Next: confirm which band the Mac was on, then test on a wired connection or on 2.4 GHz._
 
 ## ASUS router checklist
 
