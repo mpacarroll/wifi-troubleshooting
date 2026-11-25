@@ -16,6 +16,7 @@ Equipment: ASUS RT-ACRH17 (AC1700, dual band), behind a separate modem supplied 
 | 2026-11-21 | Speed test (`networkQuality`), connection working | 494 Mbps down, 17 Mbps up, idle latency 26 ms. Download responsiveness High, upload responsiveness Medium (124 ms). |
 | 2026-11-21 | Drop logger, 10 minutes at 2-second checks, during a large upload | 0 failed checks. The upload did not cause drops in this window. |
 | 2026-11-21 | Drop logger, about 1 hour from 18:28 | 6 isolated internet failures (18:51, 18:51, 19:05, 19:10, 19:23, 19:24), each a single 2-second check, router answering every time. Router reply time rose from about 2.6 ms to 7.9 ms over the hour. A cut-out noticed by hand matches the 19:23 to 19:25 failures, so these are real outages of a few seconds, not lost pings. |
+| 2026-11-23 to 2026-11-24 | Drop logger, about 27 hours with the Mac on **2.4 GHz** | **The outages continued on 2.4 GHz.** The router itself stopped answering in long runs: about 01:15 to 01:18, 05:23 to 05:24, 13:34 to 13:40 (about 6 minutes), 14:45 to 14:52 (about 7 minutes), 15:48 to 15:49. Router replies of 500 to 1,900 ms were common from about 11:30 to 18:30. Quietest from about 19:00 to 23:00. Both bands fail, so the fault is the router as a whole (or heavy interference), not one radio. |
 | 2026-11-22 | 5 GHz channel check | Channel 44, which is not a DFS channel. Radar avoidance is unlikely to explain the 5 GHz drops unless the router was on Auto and hopped to a DFS channel at the time. |
 | 2026-11-21 to 2026-11-22 | Drop logger, overnight and all day, router plus 1.1.1.1 and 8.8.8.8 | **The router itself stopped answering** during every long outage, so the fault is between the Mac and the router (WiFi or router), not the provider line. Long outages: about 22:16 to 22:20, 06:37 to 07:00, 09:53 to 09:54, 10:50 to 10:53, 13:14 to 13:16. Around them, router replies ran 300 to 1,900 ms (normal is 3 to 8 ms), with one at 87 seconds. Quiet from about 14:45 to 18:45 and overnight from 22:50 to 03:45. |
 
@@ -27,7 +28,7 @@ Equipment: ASUS RT-ACRH17 (AC1700, dual band), behind a separate modem supplied 
 
 ## Fix
 
-_Not found yet. Leading suspect, revised 2026-11-22: the router's 5 GHz radio, not the provider (the Mac was on 5 GHz during the overnight run). The earlier single-check blips looked like the line; the overnight run shows the router itself going unreachable. Next: confirm which band the Mac was on, then test on a wired connection or on 2.4 GHz._
+_Diagnosis, 2026-11-25: the router is failing on both bands. It is end-of-life, so the fix is replacing it. A replacement (TP-Link Archer AX55 Pro) was chosen. After installing it, rerun the logger for a day to confirm._
 
 ## ASUS router checklist
 
