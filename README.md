@@ -35,4 +35,4 @@ Run it from the location where the connection drops, for at least an hour that i
 
 Logs record only timestamps, pass or fail, and latency. They contain no addresses, network names, passwords, serial numbers or MAC addresses, and `logs/` is ignored by git. Keep it that way before making anything public.
 
-See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for the running record.
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for the running record, and [guides/tp-link-archer-a6.md](guides/tp-link-archer-a6.md) for a second household on a TP-Link Archer A6.
