@@ -20,4 +20,4 @@ For a second household running a TP-Link Archer A6 (AC1200, dual band). Settings
 
 | Date | Test | Result |
 |---|---|---|
-| | | |
+| 2026-11-26 | Speed test (`networkQuality`), first run, location in the house not recorded | 63 Mbps down, 59 Mbps up, idle latency 62 ms. Responsiveness Low both ways: 813 ms under download load, 393 ms under upload load. |
