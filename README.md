@@ -1,5 +1,7 @@
 # wifi-troubleshooting
 
+**New here? Read [START-HERE.md](START-HERE.md).** It works on Mac and Windows, in any country.
+
 A small, repeatable kit for finding out why a home WiFi connection drops, and a log of what was tried.
 
 ## The one question that matters first
